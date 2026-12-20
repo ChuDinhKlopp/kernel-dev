@@ -1,0 +1,39 @@
+name: CUDA Kernel CI
+
+on: 
+  workflow dispatch:
+  push:
+    branches: [main]
+
+concurrency:
+  group: kaggle-grouped-gemm
+  cancel-in-progress: false
+
+jobs:
+  gpu-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+
+    steps:
+      - uses: actions/checkout@v6
+
+        - name: Install Kaggle CLI
+          run: python -m pip install Kaggle
+
+        - name: Run GPU tests
+          env:
+            KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
+          run: bash run_kaggle_ntbk.sh
+
+        - name: Upload results
+          if: always()
+          uses: actions/upload-artifact@v7
+          with:
+            name: grouped-gemm-results
+            path: grouped-gemm/kaggle-output/
+
+        - name: Generate report
+          if: always()
+          run: |
+            echo "## Grouped GEMM Results" >> "$GITHUB_STEP_SUMMARY"
+            cat report.md >> "$GITHUB_STEP_SUMMARY"
