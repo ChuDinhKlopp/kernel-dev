@@ -1,0 +1,3 @@
+**/kaggle-output/
+*.so
+__pycache__/
