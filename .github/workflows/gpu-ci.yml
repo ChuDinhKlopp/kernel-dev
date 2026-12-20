@@ -25,6 +25,13 @@ jobs:
           KAGGLE_API_TOKEN: ${{ secrets.KAGGLE_API_TOKEN }}
         run: bash run_kaggle_ntbk.sh
 
+      - name: Display Kaggle logs
+        if: always()
+        run: |
+          find grouped-gemm/kaggle-output/ \
+            -name "grouped-gemm.log" \
+            -exec cat {} \;
+
       - name: Inspect output
         if: always()
         run: |
