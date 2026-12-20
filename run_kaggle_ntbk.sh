@@ -2,7 +2,7 @@
 set -euo pipefail
 
 FOLDER_PATH="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-KAGGLE="$FOLDER_PATH/.venv/bin/kaggle"
+KAGGLE="$(command -v kaggle)"
 KERNEL="grouped-gemm"
 KERNEL_PATH="$FOLDER_PATH/$KERNEL"
 
