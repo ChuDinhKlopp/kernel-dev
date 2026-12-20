@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-FOLDER_PATH="/home/ducb/repos/kernel-dev"
+FOLDER_PATH="$(cd "$(dirname "${BASH_RESOURCE[0]}")" && pwd)"
 KAGGLE="$FOLDER_PATH/.venv/bin/kaggle"
 KERNEL="grouped-gemm"
 KERNEL_PATH="$FOLDER_PATH/$KERNEL"
