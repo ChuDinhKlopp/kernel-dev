@@ -83,6 +83,10 @@ if "kernelspec" not in meta or "name" not in meta["kernelspec"]:
         json.dump(nb, f, indent=1)
 EOF
 
+if [[ -z "${KAGGLE_API_TOKEN:-}" ]]; then
+    echo "KAGGLE_API_TOKEN is missing"
+    exit 1
+fi
 
 # submit the notebook to kaggle
 $KAGGLE kernels push -p "$KERNEL_PATH" | tee -a "$LOG_FILE"
