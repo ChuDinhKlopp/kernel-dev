@@ -1,3 +1,5 @@
 **/kaggle-output/
 *.so
 __pycache__/
+.env
+.vscode/
