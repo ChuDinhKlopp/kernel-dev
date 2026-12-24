@@ -18,7 +18,7 @@ jobs:
       - uses: actions/checkout@v6
 
       - name: Install packges
-        run: python -m pip install Kaggle pytest-csv
+        run: python -m pip install Kaggle pytest-csv flashinfer
 
       - name: Run GPU tests
         env:
